@@ -1,0 +1,7 @@
+- Evaluated on synthetic plants we generated (including a perturbed variant); no real plant data was used. HAI and Tennessee Eastman were scoped but not integrated.
+- Predicted effect SIZES for large setpoint cuts are conservative (underestimated) because the twin sees only observable variables; the ranking and sign of effects were correct in all tested cases (24/24 for temp_sp).
+- A single-graph causal baseline matched the robust twin's benefit on our plants (paired difference -0.015, 95% CI [-0.123, +0.072]); we did not find a regime where the single graph was harmful.
+- The correlation baseline never helped (it repeatedly chose the decoy knob).
+- Decision-time experiments are often unsafe because states needing action are near the alarm limit; experiments are therefore scheduled in calm windows.
+- Hidden-variable confounding is handled only through observed proxies and experiments; no claim of general identification.
+- Small evaluation samples: confidence intervals are wide.

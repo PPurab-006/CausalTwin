@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 290" width="920" height="290">
+  <rect x="0" y="0" width="920" height="290" fill="#0c1117"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrWarn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="28" fill="#e5ebf1" font-family="ui-monospace, monospace" font-size="14" font-weight="700">CAUSALTWIN ARCHITECTURE (FROZEN CORE + SERVICE / NARRATOR / CONTROL ROOM UI)</text>
+
+  <!-- Boxes -->
+  <rect x="20" y="60" width="150" height="78" rx="5" fill="#131a23" stroke="#273241"/>
+  <text x="95" y="88" text-anchor="middle" fill="#e5ebf1" font-family="ui-monospace, monospace" font-size="12" font-weight="700">SCMPlant + Logs</text>
+  <text x="95" y="108" text-anchor="middle" fill="#93a3b5" font-family="system-ui, sans-serif" font-size="11">Multi-rate 1/5/15m</text>
+  <text x="95" y="124" text-anchor="middle" fill="#93a3b5" font-family="system-ui, sans-serif" font-size="11">Alarms &amp; events</text>
+
+  <rect x="210" y="60" width="150" height="78" rx="5" fill="#131a23" stroke="#273241"/>
+  <text x="285" y="88" text-anchor="middle" fill="#e5ebf1" font-family="ui-monospace, monospace" font-size="12" font-weight="700">Ingest + RiskHead</text>
+  <text x="285" y="108" text-anchor="middle" fill="#93a3b5" font-family="system-ui, sans-serif" font-size="11">Causal LOCF TwinFrame</text>
+  <text x="285" y="124" text-anchor="middle" fill="#93a3b5" font-family="system-ui, sans-serif" font-size="11">L2 Logistic B=15-&gt;60</text>
+
+  <rect x="400" y="60" width="165" height="78" rx="5" fill="#131a23" stroke="#38bdf8"/>
+  <text x="482" y="88" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="12" font-weight="700">GraphEnsemble</text>
+  <text x="482" y="108" text-anchor="middle" fill="#93a3b5" font-family="system-ui, sans-serif" font-size="11">Block bootstrap + PCMCI</text>
+  <text x="482" y="124" text-anchor="middle" fill="#93a3b5" font-family="system-ui, sans-serif" font-size="11">M=30 fitted simulators</text>
+
+  <rect x="400" y="178" width="165" height="82" rx="5" fill="#131a23" stroke="#22c55e"/>
+  <text x="482" y="204" text-anchor="middle" fill="#22c55e" font-family="ui-monospace, monospace" font-size="12" font-weight="700">ExplorationPhase</text>
+  <text x="482" y="222" text-anchor="middle" fill="#93a3b5" font-family="system-ui, sans-serif" font-size="11">Calm PRBS probes (E=900)</text>
+  <text x="482" y="238" text-anchor="middle" fill="#93a3b5" font-family="system-ui, sans-serif" font-size="11">Bayes ESS + BH-FDR refit</text>
+
+  <rect x="610" y="60" width="145" height="78" rx="5" fill="#131a23" stroke="#38bdf8"/>
+  <text x="682" y="88" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="12" font-weight="700">Twin-v2 Policy</text>
+  <text x="682" y="108" text-anchor="middle" fill="#93a3b5" font-family="system-ui, sans-serif" font-size="11">q20(ben) &gt;= 0.05</text>
+  <text x="682" y="124" text-anchor="middle" fill="#93a3b5" font-family="system-ui, sans-serif" font-size="11">P(harm) &lt;= 0.10 / Refuse</text>
+
+  <rect x="610" y="178" width="145" height="82" rx="5" fill="#131a23" stroke="#f59e0b"/>
+  <text x="682" y="204" text-anchor="middle" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="12" font-weight="700">Narrator + Audit</text>
+  <text x="682" y="222" text-anchor="middle" fill="#93a3b5" font-family="system-ui, sans-serif" font-size="11">FactPack + num/var audit</text>
+  <text x="682" y="238" text-anchor="middle" fill="#93a3b5" font-family="system-ui, sans-serif" font-size="11">Claude Haiku / Template</text>
+
+  <rect x="790" y="60" width="110" height="200" rx="5" fill="#18212d" stroke="#273241"/>
+  <text x="845" y="110" text-anchor="middle" fill="#e5ebf1" font-family="ui-monospace, monospace" font-size="12" font-weight="700">FastAPI +</text>
+  <text x="845" y="128" text-anchor="middle" fill="#e5ebf1" font-family="ui-monospace, monospace" font-size="12" font-weight="700">Offline UI</text>
+  <text x="845" y="156" text-anchor="middle" fill="#93a3b5" font-family="system-ui, sans-serif" font-size="11">SSE live jobs</text>
+  <text x="845" y="174" text-anchor="middle" fill="#93a3b5" font-family="system-ui, sans-serif" font-size="11">Cached stories</text>
+  <text x="845" y="192" text-anchor="middle" fill="#93a3b5" font-family="system-ui, sans-serif" font-size="11">SVG charts/DAG</text>
+  <text x="845" y="210" text-anchor="middle" fill="#93a3b5" font-family="system-ui, sans-serif" font-size="11">Scoreboard</text>
+
+  <!-- Arrows -->
+  <line x1="170" y1="99" x2="208" y2="99" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="360" y1="99" x2="398" y2="99" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="565" y1="99" x2="608" y2="99" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="755" y1="99" x2="788" y2="99" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="482" y1="138" x2="482" y2="176" stroke="#38bdf8" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="450" y1="178" x2="450" y2="140" stroke="#38bdf8" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="682" y1="138" x2="682" y2="176" stroke="#f59e0b" stroke-width="1.4" marker-end="url(#arrWarn)"/>
+  <line x1="755" y1="219" x2="788" y2="219" stroke="#f59e0b" stroke-width="1.4" marker-end="url(#arrWarn)"/>
+</svg>

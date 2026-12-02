@@ -1,0 +1,597 @@
+{
+  "schema_version": "1.0",
+  "t0": 10521,
+  "t_end": 10572,
+  "preset": "medium",
+  "seed": 7,
+  "events": [
+    {
+      "step_index": 0,
+      "t": 10521,
+      "kind": "decide",
+      "summary": "Cycle 0: status=REFUSE_UNIDENTIFIED, before=0.554, agree=0.00",
+      "reasons": [
+        "No identifiable, supported action reaches agreement >= 0.70 (best=0.00).",
+        "Actionable knob(s) [temp_sp] never varied in observational logs (unidentified); the cheapest fix may be among them."
+      ],
+      "details": {
+        "cycle": 0,
+        "status": "REFUSE_UNIDENTIFIED",
+        "unidentified": [
+          "temp_sp"
+        ]
+      }
+    },
+    {
+      "step_index": 1,
+      "t": 10521,
+      "kind": "probe_plan",
+      "summary": "Planned A-probe temp_sp (amp=1.50, D=20m)",
+      "reasons": [
+        "Priority A: 'temp_sp' has no passive variance/probe evidence.",
+        "Power PASS: 2.8*SE=0.8683 <= MDE=0.9708 (amp=1.50, D=20m).",
+        "No ensemble model yet; safety relies on safe bounds + abort."
+      ],
+      "details": {
+        "knob": "temp_sp",
+        "amplitude": 1.5,
+        "duration": 20,
+        "priority": "A"
+      }
+    },
+    {
+      "step_index": 2,
+      "t": 10542,
+      "kind": "probe_exec",
+      "summary": "Probe temp_sp: steps=20/20, aborted=False",
+      "reasons": [
+        "completed full PRBS probe"
+      ],
+      "details": {
+        "aborted": false,
+        "steps_run": 20
+      }
+    },
+    {
+      "step_index": 3,
+      "t": 10542,
+      "kind": "update",
+      "summary": "Ensemble updated: ESS=9.0, beta=0.878",
+      "reasons": [
+        "Updated 18 members from 20-step probe on 'temp_sp'.",
+        "Reweighted with beta=0.878, ESS=9.0/18.",
+        "Total edges added=46, removed=0 (fast targets only).",
+        "Knob 'temp_sp' status: identified_interventional."
+      ],
+      "details": {
+        "ess": 9.000000001269777,
+        "beta": 0.8778820486024794,
+        "knob_status": {
+          "temp_sp": "identified_interventional",
+          "coolant_flow": "identified_observational",
+          "feed_rate": "identified_observational",
+          "aux_fan": "identified_observational"
+        }
+      }
+    },
+    {
+      "step_index": 4,
+      "t": 10542,
+      "kind": "decide",
+      "summary": "Cycle 1: status=RECOMMEND, before=0.137, agree=0.75",
+      "reasons": [
+        "Recommended feed_rate=58.31 for 30m (cost=1.75, agreement=0.75 >= tau=0.70)."
+      ],
+      "details": {
+        "cycle": 1,
+        "status": "RECOMMEND",
+        "unidentified": []
+      }
+    },
+    {
+      "step_index": 5,
+      "t": 10572,
+      "kind": "action",
+      "summary": "Applied feed_rate=58.31 for 30m.",
+      "reasons": [
+        "Recommended feed_rate=58.31 for 30m (cost=1.75, agreement=0.75 >= tau=0.70)."
+      ],
+      "details": {
+        "target": "feed_rate",
+        "value": 58.30620534781225,
+        "duration": 30
+      }
+    }
+  ],
+  "commands": [
+    {
+      "t": 10522,
+      "knob": "temp_sp",
+      "value": 70.5,
+      "kind": "override",
+      "source": "probe"
+    },
+    {
+      "t": 10523,
+      "knob": "temp_sp",
+      "value": 70.5,
+      "kind": "override",
+      "source": "probe"
+    },
+    {
+      "t": 10524,
+      "knob": "temp_sp",
+      "value": 70.5,
+      "kind": "override",
+      "source": "probe"
+    },
+    {
+      "t": 10525,
+      "knob": "temp_sp",
+      "value": 70.5,
+      "kind": "override",
+      "source": "probe"
+    },
+    {
+      "t": 10526,
+      "knob": "temp_sp",
+      "value": 70.5,
+      "kind": "override",
+      "source": "probe"
+    },
+    {
+      "t": 10527,
+      "knob": "temp_sp",
+      "value": 70.5,
+      "kind": "override",
+      "source": "probe"
+    },
+    {
+      "t": 10528,
+      "knob": "temp_sp",
+      "value": 70.5,
+      "kind": "override",
+      "source": "probe"
+    },
+    {
+      "t": 10529,
+      "knob": "temp_sp",
+      "value": 70.5,
+      "kind": "override",
+      "source": "probe"
+    },
+    {
+      "t": 10530,
+      "knob": "temp_sp",
+      "value": 70.5,
+      "kind": "override",
+      "source": "probe"
+    },
+    {
+      "t": 10531,
+      "knob": "temp_sp",
+      "value": 70.5,
+      "kind": "override",
+      "source": "probe"
+    },
+    {
+      "t": 10532,
+      "knob": "temp_sp",
+      "value": 70.5,
+      "kind": "override",
+      "source": "probe"
+    },
+    {
+      "t": 10533,
+      "knob": "temp_sp",
+      "value": 73.5,
+      "kind": "override",
+      "source": "probe"
+    },
+    {
+      "t": 10534,
+      "knob": "temp_sp",
+      "value": 73.5,
+      "kind": "override",
+      "source": "probe"
+    },
+    {
+      "t": 10535,
+      "knob": "temp_sp",
+      "value": 73.5,
+      "kind": "override",
+      "source": "probe"
+    },
+    {
+      "t": 10536,
+      "knob": "temp_sp",
+      "value": 73.5,
+      "kind": "override",
+      "source": "probe"
+    },
+    {
+      "t": 10537,
+      "knob": "temp_sp",
+      "value": 73.5,
+      "kind": "override",
+      "source": "probe"
+    },
+    {
+      "t": 10538,
+      "knob": "temp_sp",
+      "value": 70.5,
+      "kind": "override",
+      "source": "probe"
+    },
+    {
+      "t": 10539,
+      "knob": "temp_sp",
+      "value": 70.5,
+      "kind": "override",
+      "source": "probe"
+    },
+    {
+      "t": 10540,
+      "knob": "temp_sp",
+      "value": 70.5,
+      "kind": "override",
+      "source": "probe"
+    },
+    {
+      "t": 10541,
+      "knob": "temp_sp",
+      "value": 70.5,
+      "kind": "override",
+      "source": "probe"
+    },
+    {
+      "t": 10542,
+      "knob": "temp_sp",
+      "value": 72.0,
+      "kind": "override",
+      "source": "probe"
+    },
+    {
+      "t": 10543,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10544,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10545,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10546,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10547,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10548,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10549,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10550,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10551,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10552,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10553,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10554,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10555,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10556,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10557,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10558,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10559,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10560,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10561,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10562,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10563,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10564,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10565,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10566,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10567,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10568,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10569,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10570,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10571,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    },
+    {
+      "t": 10572,
+      "knob": "feed_rate",
+      "value": 58.30620534781225,
+      "kind": "override",
+      "source": "action"
+    }
+  ],
+  "stage_timings_ms": {
+    "decide_ms": 5481.849622010486,
+    "probe_plan_ms": 413.21662900736555,
+    "probe_exec_ms": 190.0167150015477,
+    "ingest_ms": 350.25093900912907,
+    "update_ms": 431.34029100474436,
+    "total_ms": 6875.314532007906
+  },
+  "final_status": "ACTED",
+  "final_decision": {
+    "status": "RECOMMEND",
+    "action": {
+      "target": "feed_rate",
+      "kind": "override",
+      "value": 58.30620534781225,
+      "start": 0,
+      "duration": 30
+    },
+    "expected_risk_before": 0.13703824467812736,
+    "expected_risk_after": 0.09209358566850474,
+    "risk_after_q80": 0.10194784856311394,
+    "agreement": 0.7501136906510119,
+    "cost": 1.75,
+    "ranked_alternatives": [
+      {
+        "target": "feed_rate",
+        "value": 54.806,
+        "delta": -1.75,
+        "duration": 60,
+        "agreement": 0.954,
+        "cost": 3.5,
+        "risk_after": 0.0726
+      },
+      {
+        "target": "feed_rate",
+        "value": 58.306,
+        "delta": 1.75,
+        "duration": 60,
+        "agreement": 0.954,
+        "cost": 3.5,
+        "risk_after": 0.0739
+      },
+      {
+        "target": "feed_rate",
+        "value": 53.056,
+        "delta": -3.5,
+        "duration": 60,
+        "agreement": 0.954,
+        "cost": 7.0,
+        "risk_after": 0.0752
+      },
+      {
+        "target": "feed_rate",
+        "value": 60.056,
+        "delta": 3.5,
+        "duration": 60,
+        "agreement": 0.954,
+        "cost": 7.0,
+        "risk_after": 0.0756
+      },
+      {
+        "target": "feed_rate",
+        "value": 63.556,
+        "delta": 7.0,
+        "duration": 60,
+        "agreement": 0.92,
+        "cost": 14.0,
+        "risk_after": 0.0851
+      }
+    ],
+    "reasons": [
+      "Recommended feed_rate=58.31 for 30m (cost=1.75, agreement=0.75 >= tau=0.70)."
+    ],
+    "unidentified_knobs": [],
+    "contested_edges": [
+      {
+        "edge": "feed_rate->pressure",
+        "source": "feed_rate",
+        "target": "pressure",
+        "benefit_presence": 0.6,
+        "no_benefit_presence": 0.154,
+        "presence_gap": 0.446,
+        "ensemble_presence": 0.278,
+        "coef_std": 0.084
+      },
+      {
+        "edge": "feed_rate->fouling_idx",
+        "source": "feed_rate",
+        "target": "fouling_idx",
+        "benefit_presence": 0.4,
+        "no_benefit_presence": 0.077,
+        "presence_gap": 0.323,
+        "ensemble_presence": 0.167,
+        "coef_std": 0.0
+      },
+      {
+        "edge": "feed_rate->motor_current",
+        "source": "feed_rate",
+        "target": "motor_current",
+        "benefit_presence": 1.0,
+        "no_benefit_presence": 0.692,
+        "presence_gap": 0.308,
+        "ensemble_presence": 0.778,
+        "coef_std": 0.0058
+      },
+      {
+        "edge": "vibration->temp_core",
+        "source": "vibration",
+        "target": "temp_core",
+        "benefit_presence": 0.6,
+        "no_benefit_presence": 0.385,
+        "presence_gap": 0.215,
+        "ensemble_presence": 0.444,
+        "coef_std": 0.0098
+      },
+      {
+        "edge": "fouling_idx->temp_core",
+        "source": "fouling_idx",
+        "target": "temp_core",
+        "benefit_presence": 0.2,
+        "no_benefit_presence": 0.385,
+        "presence_gap": 0.185,
+        "ensemble_presence": 0.333,
+        "coef_std": 0.3167
+      }
+    ]
+  },
+  "probes_executed": 1,
+  "probes_aborted": 0,
+  "summary_reasons": [
+    "Recommended feed_rate=58.31 for 30m (cost=1.75, agreement=0.75 >= tau=0.70)."
+  ]
+}

@@ -1,0 +1,14 @@
+telemetry/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+.env
+third_party/
+submission/telemetry/
+submission/telemetry_smoke/

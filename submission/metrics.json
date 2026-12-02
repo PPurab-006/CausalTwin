@@ -1,0 +1,177 @@
+{
+  "mode": "smoke",
+  "telemetry_dir": "/home/purab/Purab/Projects/competitions/claude-causaltwin/submission/telemetry_smoke",
+  "models": {
+    "causal_discovery": "In-house PCMCI-style PC + OLS ensemble (no external ML package)",
+    "risk_head": "In-house L2-regularized logistic regression with hinge splines + Platt scaling; no neural training",
+    "narrator_llm": "TemplateNarrator (deterministic; no ANTHROPIC_API_KEY configured)"
+  },
+  "datasets": {
+    "source": "Synthetic SCMPlant generator + perturbed cross-coupling variants",
+    "scenarios": [
+      {
+        "id": "medium_s42",
+        "preset": "medium",
+        "seed": 42,
+        "perturbed": false
+      },
+      {
+        "id": "hard_s42",
+        "preset": "hard",
+        "seed": 42,
+        "perturbed": false
+      },
+      {
+        "id": "perturbed_s2001_11",
+        "preset": "medium",
+        "seed": 11,
+        "perturbed": true
+      }
+    ],
+    "external_data": "None (HAI and TEP scoped only; not integrated)"
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+    "vram_total_mb": 4096.0,
+    "vram_used_mb": 25.0,
+    "note": "GPU present, not used: the pipeline is CPU-only"
+  },
+  "stages_ms": {
+    "decision": {
+      "count": 3,
+      "mean_ms": 405.9969,
+      "p95_ms": 553.9846,
+      "total_ms": 1217.9906
+    },
+    "discovery": {
+      "count": 15,
+      "mean_ms": 331.1374,
+      "p95_ms": 931.8062,
+      "total_ms": 4967.0605
+    },
+    "e2e_scenario": {
+      "count": 3,
+      "mean_ms": 2939.0995,
+      "p95_ms": 3820.4997,
+      "total_ms": 8817.2986
+    },
+    "effects": {
+      "count": 3,
+      "mean_ms": 404.4725,
+      "p95_ms": 552.2447,
+      "total_ms": 1213.4176
+    },
+    "ensemble": {
+      "count": 3,
+      "mean_ms": 830.5118,
+      "p95_ms": 939.2081,
+      "total_ms": 2491.5353
+    },
+    "explore": {
+      "count": 3,
+      "mean_ms": 445.6067,
+      "p95_ms": 503.4189,
+      "total_ms": 1336.82
+    },
+    "explore_phase": {
+      "count": 3,
+      "mean_ms": 446.1512,
+      "p95_ms": 504.0005,
+      "total_ms": 1338.4536
+    },
+    "logs_ingest": {
+      "count": 3,
+      "mean_ms": 304.9492,
+      "p95_ms": 325.9676,
+      "total_ms": 914.8477
+    },
+    "monitor": {
+      "count": 3,
+      "mean_ms": 594.9192,
+      "p95_ms": 1185.0802,
+      "total_ms": 1784.7577
+    },
+    "narrate": {
+      "count": 3,
+      "mean_ms": 0.7992,
+      "p95_ms": 0.9787,
+      "total_ms": 2.3976
+    },
+    "policy": {
+      "count": 3,
+      "mean_ms": 405.6352,
+      "p95_ms": 553.6113,
+      "total_ms": 1216.9057
+    },
+    "probe_exec": {
+      "count": 2,
+      "mean_ms": 40.2361,
+      "p95_ms": 40.7607,
+      "total_ms": 80.4721
+    },
+    "probe_plan": {
+      "count": 2,
+      "mean_ms": 7.262,
+      "p95_ms": 7.8223,
+      "total_ms": 14.524
+    },
+    "probe_update": {
+      "count": 4,
+      "mean_ms": 28.3815,
+      "p95_ms": 36.646,
+      "total_ms": 113.5261
+    },
+    "risk_head": {
+      "count": 6,
+      "mean_ms": 216.1918,
+      "p95_ms": 234.7519,
+      "total_ms": 1297.151
+    }
+  },
+  "e2e_latency_ms": {
+    "p50": 3136.12,
+    "p95": 3820.5,
+    "per_scenario": [
+      3136.1198,
+      3896.5419,
+      1784.6369
+    ]
+  },
+  "tokens_per_scenario": {
+    "medium_s42": "n/a (template narrator)",
+    "hard_s42": "n/a (template narrator)",
+    "perturbed_s2001_11": "n/a (template narrator)"
+  },
+  "scenarios": [
+    {
+      "scenario_id": "medium_s42",
+      "preset": "medium",
+      "seed": 42,
+      "use_perturbed": false,
+      "decision_status": "REFUSE_NO_SAFE_ACTION",
+      "narration_mode": "template",
+      "narration_audit": "VERIFIED",
+      "wall_ms": 3136.49
+    },
+    {
+      "scenario_id": "hard_s42",
+      "preset": "hard",
+      "seed": 42,
+      "use_perturbed": false,
+      "decision_status": "REFUSE_NO_SAFE_ACTION",
+      "narration_mode": "template",
+      "narration_audit": "VERIFIED",
+      "wall_ms": 3899.17
+    },
+    {
+      "scenario_id": "perturbed_s2001_11",
+      "preset": "medium",
+      "seed": 11,
+      "use_perturbed": true,
+      "decision_status": "REFUSE_UNIDENTIFIED",
+      "narration_mode": "template",
+      "narration_audit": "VERIFIED",
+      "wall_ms": 1785.0
+    }
+  ]
+}

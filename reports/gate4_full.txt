@@ -1,0 +1,49 @@
+=== Batch 4 Full DEV Report ===
+
+medium_dev_42 (n=20): RT=7/20(+0.126) | PA=7/20(+0.127) out={'ESCALATED': 9, 'NO_ACTION_NEEDED': 4, 'ACTED': 7} probes=9(ab=9) probe_only_ben=+0.003 Oracle=+0.434
+
+medium_dev_7 (n=20): RT=8/20(+0.167) | PA=9/20(+0.171) out={'ESCALATED': 11, 'ACTED': 9} probes=12(ab=11) probe_only_ben=+0.005 Oracle=+0.468
+
+hard_dev_42 (n=20): RT=3/20(+0.057) | PA=3/20(+0.063) out={'ESCALATED': 17, 'ACTED': 3} probes=17(ab=17) probe_only_ben=+0.007 Oracle=+0.499
+
+hard_dev_7 (n=20): RT=2/20(+0.001) | PA=2/20(+0.007) out={'ESCALATED': 18, 'ACTED': 2} probes=19(ab=16) probe_only_ben=+0.008 Oracle=+0.503
+
+perturbed_dev_42 (n=10): RT=0/10(+0.000) | PA=0/10(+0.004) out={'ESCALATED': 10} probes=7(ab=6) probe_only_ben=+0.006 Oracle=+0.430
+
+=== Pooled Comparison by Scenario Group ===
+
+Group: medium (n=40)
+  DoNothing      | act= 0/40 (0.00) | ben=+0.000 [+0.000,+0.000] | cap=0.00 | harm=0.00 fan=0.00
+  CorrelationBot | act=21/40 (0.53) | ben=+0.000 [+0.000,+0.000] | cap=0.00 | harm=0.00 fan=1.00
+  SingleGraphBot | act=29/40 (0.72) | ben=+0.324 [+0.241,+0.409] | cap=0.72 | harm=0.00 fan=0.07
+  RobustTwin     | act=15/40 (0.38) | ben=+0.146 [+0.086,+0.208] | cap=0.32 | harm=0.00 fan=0.00
+  ProbeThenAct   | act=16/40 (0.40) | ben=+0.149 [+0.090,+0.210] | cap=0.33 | harm=0.00 fan=0.00
+  OracleBest     | act=38/40 (0.95) | ben=+0.451 [+0.391,+0.510] | cap=1.00 | harm=0.00 fan=0.00
+
+Group: hard (n=40)
+  DoNothing      | act= 0/40 (0.00) | ben=+0.000 [+0.000,+0.000] | cap=0.00 | harm=0.00 fan=0.00
+  CorrelationBot | act=31/40 (0.78) | ben=+0.000 [+0.000,+0.000] | cap=0.00 | harm=0.00 fan=1.00
+  SingleGraphBot | act=36/40 (0.90) | ben=+0.264 [+0.168,+0.359] | cap=0.53 | harm=0.03 fan=0.28
+  RobustTwin     | act= 5/40 (0.12) | ben=+0.029 [+0.000,+0.073] | cap=0.06 | harm=0.00 fan=0.00
+  ProbeThenAct   | act= 5/40 (0.12) | ben=+0.035 [+0.006,+0.079] | cap=0.07 | harm=0.00 fan=0.00
+  OracleBest     | act=35/40 (0.88) | ben=+0.501 [+0.424,+0.564] | cap=1.00 | harm=0.00 fan=0.00
+
+Group: perturbed (n=10)
+  DoNothing      | act= 0/10 (0.00) | ben=+0.000 [+0.000,+0.000] | cap=0.00 | harm=0.00 fan=0.00
+  CorrelationBot | act= 7/10 (0.70) | ben=+0.000 [+0.000,+0.000] | cap=0.00 | harm=0.00 fan=1.00
+  SingleGraphBot | act=10/10 (1.00) | ben=+0.402 [+0.304,+0.492] | cap=0.93 | harm=0.00 fan=0.00
+  RobustTwin     | act= 0/10 (0.00) | ben=+0.000 [+0.000,+0.000] | cap=0.00 | harm=0.00 fan=0.00
+  ProbeThenAct   | act= 0/10 (0.00) | ben=+0.004 [+0.001,+0.011] | cap=0.01 | harm=0.00 fan=0.00
+  OracleBest     | act=10/10 (1.00) | ben=+0.430 [+0.338,+0.502] | cap=1.00 | harm=0.00 fan=0.00
+
+=== DEV Probe Parameter Sweep (D x amp, n=32) ===
+ D  amp  n  acted    ben  harm
+15 0.05 32      8 0.1017   0.0
+15 0.10 32      8 0.0911   0.0
+15 0.15 32      8 0.1009   0.0
+20 0.05 32      8 0.1017   0.0
+20 0.10 32      8 0.0911   0.0
+20 0.15 32      8 0.1009   0.0
+30 0.05 32      8 0.1016   0.0
+30 0.10 32      8 0.0908   0.0
+30 0.15 32      8 0.1005   0.0

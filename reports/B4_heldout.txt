@@ -1,0 +1,39 @@
+=== Batch 4 SEALED HELDOUT Report ===
+
+medium_ho_11 (n=12): RT=0/12(+0.000) | PA=0/12(+0.007) out={'ESCALATED': 12} probes=12(ab=7) probe_only_ben=+0.007 Oracle=+0.566
+
+medium_ho_12 (n=12): RT=0/12(+0.000) | PA=0/12(+0.003) out={'ESCALATED': 12} probes=10(ab=8) probe_only_ben=+0.004 Oracle=+0.510
+
+medium_ho_13 (n=12): RT=0/12(+0.000) | PA=0/12(+0.002) out={'ESCALATED': 12} probes=7(ab=7) probe_only_ben=+0.004 Oracle=+0.403
+
+hard_ho_21 (n=12): RT=5/12(+0.029) | PA=5/12(+0.032) out={'ACTED': 5, 'ESCALATED': 7} probes=7(ab=7) probe_only_ben=+0.005 Oracle=+0.495
+
+hard_ho_22 (n=12): RT=0/12(+0.000) | PA=0/12(+0.005) out={'ESCALATED': 12} probes=11(ab=7) probe_only_ben=+0.007 Oracle=+0.562
+
+perturbed_ho_11 (n=12): RT=0/12(+0.000) | PA=0/12(+0.001) out={'ESCALATED': 12} probes=8(ab=8) probe_only_ben=+0.002 Oracle=+0.617
+
+=== Pooled Comparison by Scenario Group ===
+
+Group: medium (n=36)
+  DoNothing      | act= 0/36 (0.00) | ben=+0.000 [+0.000,+0.000] | cap=0.00 | harm=0.00 fan=0.00
+  CorrelationBot | act=28/36 (0.78) | ben=+0.000 [+0.000,+0.000] | cap=0.00 | harm=0.00 fan=1.00
+  SingleGraphBot | act=36/36 (1.00) | ben=+0.476 [+0.393,+0.557] | cap=0.97 | harm=0.00 fan=0.03
+  RobustTwin     | act= 0/36 (0.00) | ben=+0.000 [+0.000,+0.000] | cap=0.00 | harm=0.00 fan=0.00
+  ProbeThenAct   | act= 0/36 (0.00) | ben=+0.004 [+0.003,+0.006] | cap=0.01 | harm=0.00 fan=0.00
+  OracleBest     | act=35/36 (0.97) | ben=+0.493 [+0.407,+0.571] | cap=1.00 | harm=0.00 fan=0.00
+
+Group: hard (n=24)
+  DoNothing      | act= 0/24 (0.00) | ben=+0.000 [+0.000,+0.000] | cap=0.00 | harm=0.00 fan=0.00
+  CorrelationBot | act=19/24 (0.79) | ben=+0.000 [+0.000,+0.000] | cap=0.00 | harm=0.00 fan=1.00
+  SingleGraphBot | act=24/24 (1.00) | ben=+0.422 [+0.317,+0.510] | cap=0.80 | harm=0.00 fan=0.00
+  RobustTwin     | act= 5/24 (0.21) | ben=+0.015 [+0.003,+0.030] | cap=0.03 | harm=0.00 fan=0.00
+  ProbeThenAct   | act= 5/24 (0.21) | ben=+0.019 [+0.007,+0.033] | cap=0.04 | harm=0.00 fan=0.00
+  OracleBest     | act=24/24 (1.00) | ben=+0.529 [+0.466,+0.587] | cap=1.00 | harm=0.00 fan=0.00
+
+Group: perturbed (n=12)
+  DoNothing      | act= 0/12 (0.00) | ben=+0.000 [+0.000,+0.000] | cap=0.00 | harm=0.00 fan=0.00
+  CorrelationBot | act= 8/12 (0.67) | ben=+0.000 [+0.000,+0.000] | cap=0.00 | harm=0.00 fan=1.00
+  SingleGraphBot | act=12/12 (1.00) | ben=+0.617 [+0.454,+0.768] | cap=1.00 | harm=0.00 fan=0.00
+  RobustTwin     | act= 0/12 (0.00) | ben=+0.000 [+0.000,+0.000] | cap=0.00 | harm=0.00 fan=0.00
+  ProbeThenAct   | act= 0/12 (0.00) | ben=+0.001 [+0.000,+0.004] | cap=0.00 | harm=0.00 fan=0.00
+  OracleBest     | act=11/12 (0.92) | ben=+0.617 [+0.454,+0.768] | cap=1.00 | harm=0.00 fan=0.00

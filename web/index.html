@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CausalTwin Control Room</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">CT</span>
+      <div>
+        <h1>CausalTwin</h1>
+        <p class="subtitle">Ensemble-Robust Causal Digital Twin</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <label class="ctrl-group">
+        <span>Episode</span>
+        <select id="storySelect" aria-label="Select cached or live episode"></select>
+      </label>
+
+      <form id="liveForm" class="live-form" aria-label="Run live twin simulation">
+        <label class="ctrl-group">
+          <span>Preset</span>
+          <select id="presetInput" name="preset">
+            <option value="medium" selected>medium</option>
+            <option value="hard">hard</option>
+            <option value="easy">easy</option>
+          </select>
+        </label>
+        <label class="ctrl-group">
+          <span>Seed</span>
+          <input id="seedInput" name="seed" type="number" value="42" min="0" max="99999">
+        </label>
+        <label class="ctrl-group">
+          <span>Members</span>
+          <input id="membersInput" name="n_members" type="number" value="12" min="2" max="40">
+        </label>
+        <button id="runLiveBtn" type="submit" class="btn btn-accent">Run Live</button>
+        <button id="cancelLiveBtn" type="button" class="btn btn-warn hidden">Cancel</button>
+      </form>
+
+      <button id="narrateToggle" type="button" class="btn" aria-expanded="false">
+        Explanation
+      </button>
+    </div>
+  </header>
+
+  <div id="liveBanner" class="live-banner hidden" role="status" aria-live="polite">
+    <span id="liveStageText" class="mono">Initializing...</span>
+    <div class="progress-track"><div id="liveProgressBar" class="progress-fill"></div></div>
+  </div>
+
+  <main class="grid-main">
+    <section class="panel" id="panelPlant" aria-labelledby="hdrPlant">
+      <div class="panel-hdr">
+        <div>
+          <h2 id="hdrPlant">1 / Plant Telemetry</h2>
+          <p id="plantSubtitle" class="panel-sub"></p>
+        </div>
+        <div class="legend">
+          <span class="leg-item"><i class="swatch sw-temp"></i>temp_core</span>
+          <span class="leg-item"><i class="swatch sw-alarm"></i>alarm</span>
+          <span class="leg-item"><i class="swatch sw-risk"></i>twin_risk</span>
+          <span class="leg-item"><i class="swatch sw-probe"></i>probe</span>
+          <span class="leg-item"><i class="swatch sw-act"></i>action</span>
+        </div>
+      </div>
+      <div id="plantChartHost" class="chart-host"></div>
+      <div class="scrubber-row">
+        <label for="timeScrubber" class="mono">Step:</label>
+        <input id="timeScrubber" type="range" min="0" max="0" value="0">
+        <span id="scrubberReadout" class="mono readout"></span>
+      </div>
+    </section>
+
+    <section class="panel" id="panelGraph" aria-labelledby="hdrGraph">
+      <div class="panel-hdr">
+        <div>
+          <h2 id="hdrGraph">2 / Causal Graph Ensemble</h2>
+          <p class="panel-sub">Width = stability, dashed = low-res, warm = decoy/negative</p>
+        </div>
+        <div id="graphToggleHost" class="stage-pills" role="group" aria-label="Experiment snapshot"></div>
+      </div>
+      <div id="graphHost" class="graph-host"></div>
+      <div id="graphTooltip" class="graph-tooltip mono">Hover an edge to inspect lag, coef +/- std, and stability.</div>
+      <div id="knobStatusStrip" class="knob-strip"></div>
+    </section>
+
+    <section class="panel" id="panelDecision" aria-labelledby="hdrDecision">
+      <div class="panel-hdr">
+        <div>
+          <h2 id="hdrDecision">3 / Decision &amp; Safety Bounds</h2>
+          <p id="decisionRuleText" class="panel-sub"></p>
+        </div>
+        <span id="decisionBadge" class="status-badge">--</span>
+      </div>
+      <div id="decisionBody" class="panel-body"></div>
+    </section>
+
+    <section class="panel" id="panelFaceoff" aria-labelledby="hdrFaceoff">
+      <div class="panel-hdr">
+        <div>
+          <h2 id="hdrFaceoff">4 / Policy Face-Off</h2>
+          <p class="panel-sub">Pooled oracle benefit [95% CI], harm [Wilson CI], &amp; paired diff</p>
+        </div>
+        <select id="scoreboardBlockSelect" aria-label="Select scoreboard condition"></select>
+      </div>
+      <div id="faceoffBody" class="panel-body"></div>
+    </section>
+  </main>
+
+  <aside id="narrateDrawer" class="drawer hidden" aria-label="Grounded narration explanation">
+    <div class="drawer-hdr">
+      <div>
+        <h2>Grounded Engineering Explanation</h2>
+        <div id="narrateMeta" class="mono drawer-meta"></div>
+      </div>
+      <div class="drawer-actions">
+        <span id="auditBadge" class="status-badge">--</span>
+        <button id="refreshNarrateBtn" type="button" class="btn">Refresh</button>
+        <button id="closeNarrateBtn" type="button" class="btn">Close</button>
+      </div>
+    </div>
+    <p id="narrateText" class="narrate-text"></p>
+    <details class="facts-details">
+      <summary>Inspect Grounded FactPack</summary>
+      <ul id="factsList" class="facts-list mono"></ul>
+    </details>
+  </aside>
+
+  <footer class="footer">
+    <h3>Scope &amp; Known Limitations (LIMITATIONS.md)</h3>
+    <pre id="limitationsFooter" class="limitations-pre"></pre>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
